@@ -94,6 +94,7 @@ Leader is `Space`. Keys are normal mode unless noted. Press `q` to close the pop
 | Key                      | Action                                   |
 |--------------------------|------------------------------------------|
 | `Space tn`               | Random theme                             |
+| `Space tN`               | Nord (default)                           |
 | `Space to`               | OneDark                                  |
 | `Space tc`               | Catppuccin                               |
 | `Space te`               | Everforest                               |

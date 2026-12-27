@@ -1,5 +1,12 @@
 -- lua/plugins/themes.lua
 return {
+  -- ❄️ Nord (startup theme, matches kitty and tmux)
+  {
+    "gbprod/nord.nvim",
+    lazy = true,
+    priority = 1000,
+  },
+
   -- 🎨 OneDark
   {
     "navarasu/onedark.nvim",
@@ -79,6 +86,7 @@ return {
     priority = 999,
     config = function()
       local themes = {
+        "nord",
         "onedark",
         "catppuccin",
         "everforest",
@@ -91,13 +99,14 @@ return {
         "gruvbox",
       }
 
-      -- Random theme picker
+      -- Used by <leader>tn
       math.randomseed(os.time())
-      local random_theme = themes[math.random(#themes)]
       local use_theme = vim.cmd.colorscheme
 
       local function load_theme(name)
-        if name == "onedark" then
+        if name == "nord" then
+          use_theme("nord")
+        elseif name == "onedark" then
           require("onedark").setup({ style = "darker" })
           require("onedark").load()
         elseif name == "catppuccin" then
@@ -127,9 +136,8 @@ return {
         end
       end
 
-      -- Load random theme on startup
-      load_theme(random_theme)
-      vim.notify("🎨 Theme loaded: " .. random_theme, vim.log.levels.INFO)
+      -- Always start with Nord
+      load_theme("nord")
 
       -- Register theme keymaps with which-key
       local wk = require("which-key")
@@ -145,6 +153,7 @@ return {
           end,
           desc = "Random Theme",
         },
+        { "<leader>tN", function() load_theme("nord") end, desc = "Nord" },
         { "<leader>to", function() load_theme("onedark") end, desc = "OneDark" },
         { "<leader>tc", function() load_theme("catppuccin") end, desc = "Catppuccin" },
         { "<leader>te", function() load_theme("everforest") end, desc = "Everforest" },

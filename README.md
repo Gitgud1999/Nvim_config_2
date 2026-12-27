@@ -1,6 +1,6 @@
 # Neovim Config
 
-Lazy.nvim-based Neovim configuration. Modular plugin setup, LSP with Mason, DAP debugging, and a random theme picker.
+Lazy.nvim-based Neovim configuration. Modular plugin setup, LSP with Mason, DAP debugging, and 11 themes (Nord by default).
 
 ## Requirements
 
@@ -48,7 +48,7 @@ On Windows, use WSL.
 │       ├── nvim-tmux-navigation.lua  # Seamless tmux pane navigation
 │       ├── swagger-preview.lua # Swagger/OpenAPI preview
 │       ├── telescope.lua       # Fuzzy finder
-│       ├── themes.lua          # 10 themes + randomizer + keymaps
+│       ├── themes.lua          # 11 themes + randomizer + keymaps
 │       ├── todo-comments.lua   # Highlight TODO/FIXME/HACK comments
 │       ├── toggleterm.lua      # Terminal toggle + numbered terminals
 │       ├── treesitter.lua      # Syntax highlighting + indentation
@@ -76,10 +76,11 @@ On Windows, use WSL.
 | JSON | jsonls |
 | Verilog | verible |
 
-## Themes (10 dark themes, random on startup)
+## Themes (11 dark themes, starts with Nord)
 
 | Theme | Keymap | Variant |
 |-------|--------|---------|
+| Nord | `<leader>tN` | — |
 | OneDark | `<leader>to` | darker |
 | Catppuccin | `<leader>tc` | mocha |
 | Everforest | `<leader>te` | hard |
@@ -92,7 +93,7 @@ On Windows, use WSL.
 | Gruvbox | `<leader>tg` | hard |
 
 - `<leader>tn` — pick a random theme
-- A random theme is selected on every startup
+- Nord loads on every startup, to match kitty and tmux
 
 ## Keymaps
 
