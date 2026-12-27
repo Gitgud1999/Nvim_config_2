@@ -1,0 +1,30 @@
+# lazy-lock.json is tracked on purpose: it pins plugin versions,
+# so a fresh install gets the same setup.
+
+# Vim / Neovim leftovers
+*.swp
+*.swo
+*~
+.netrwhist
+Session.vim
+/undo/
+/spell/*.spl
+
+# Machine-specific config and secrets
+.nvim.lua
+.exrc
+.env
+.env.*
+
+# Logs, backups, temp files
+*.log
+*.bak
+*.orig
+*.tmp
+
+# Tools and OS
+.jukit
+__pycache__/
+node_modules/
+.DS_Store
+.directory
